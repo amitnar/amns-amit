@@ -46,7 +46,9 @@
 }
 
 /* Base Reset & Global Styles */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -94,7 +96,12 @@ body::after {
   z-index: 0;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: 'Outfit', sans-serif;
   color: var(--text-main);
   line-height: 1.25;
@@ -365,7 +372,7 @@ nav {
    Hero Section
    ========================================================================== */
 .hero {
-  padding: 5rem 0 4rem;
+  padding: 5rem 0 0;
   position: relative;
   text-align: center;
 }
@@ -673,10 +680,21 @@ section {
   line-height: 1.8;
 }
 
-.code-mockup .hl-keyword { color: #F43F5E; }
-.code-mockup .hl-var { color: #38BDF8; }
-.code-mockup .hl-fn { color: #A78BFA; }
-.code-mockup .hl-str { color: #34D399; }
+.code-mockup .hl-keyword {
+  color: #F43F5E;
+}
+
+.code-mockup .hl-var {
+  color: #38BDF8;
+}
+
+.code-mockup .hl-fn {
+  color: #A78BFA;
+}
+
+.code-mockup .hl-str {
+  color: #34D399;
+}
 
 /* Timeline List */
 .timeline-list {
@@ -1283,6 +1301,10 @@ section {
   line-height: 1.7;
 }
 
+.padding-top-2 {
+  padding-top: 2rem;
+}
+
 /* ==========================================================================
    Call To Action (CTA) Banner
    ========================================================================== */
@@ -1295,7 +1317,7 @@ section {
   position: relative;
   overflow: hidden;
   box-shadow: var(--shadow-card);
-  margin: 3rem auto;
+  margin: 0 auto;
 }
 
 .cta-banner h2 {
@@ -1485,6 +1507,7 @@ footer {
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1024px) {
+
   .cards-grid,
   .team-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1606,6 +1629,7 @@ footer {
     opacity: 0;
     transform: translateY(-10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);

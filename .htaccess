@@ -1,0 +1,23 @@
+RewriteEngine On
+
+# 1. Consolidate www to canonical non-www HTTPS on production host
+RewriteCond %{HTTP_HOST} ^www\.amnsinfotech\.com$ [NC]
+RewriteRule ^ https://amnsinfotech.com%{REQUEST_URI} [R=301,L]
+
+# 2. Redirect explicit /index or /index.html requests to /
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index(?:\.html)?[\s?] [NC]
+RewriteRule ^(.*)index(?:\.html)?$ /$1 [R=301,L]
+
+# 3. Redirect explicit *.html requests to clean extensionless URLs
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html([\s?]|$) [NC]
+RewriteRule ^(.+?)\.html$ /$1 [R=301,L]
+
+# 4. Remove trailing slash on non-directory URLs
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# 5. Internally map clean extensionless URLs (/about, /services, /contact) to .html files
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]

@@ -42,16 +42,20 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 3. Highlight Active Navigation Item
-  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+  // 3. Highlight Active Navigation Item (supports both clean URLs and .html)
+  const normalizePathname = (rawHref) => {
+    try {
+      const p = new URL(rawHref, window.location.href).pathname;
+      return p.replace(/\/index(?:\.html)?$/i, '').replace(/\.html$/i, '').replace(/\/+$/, '') || '/';
+    } catch {
+      return rawHref;
+    }
+  };
+  const currentRoute = normalizePathname(window.location.pathname);
   const navItems = document.querySelectorAll('.nav-links a');
   navItems.forEach(item => {
-    const href = item.getAttribute('href');
-    if (href === currentPath || (currentPath === '' && href === 'index.html')) {
-      item.classList.add('active');
-    } else if (href !== currentPath) {
-      item.classList.remove('active');
-    }
+    const linkRoute = normalizePathname(item.getAttribute('href') || '');
+    item.classList.toggle('active', linkRoute === currentRoute);
   });
 
   // 4. Interactive Services Filtering (on services.html, supports ?category=...&service=...)
@@ -132,8 +136,8 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
 
-    // Instant client-side filtering when clicking Key Services links while already on services.html
-    document.querySelectorAll('a[href*="services.html"]').forEach(link => {
+    // Instant client-side filtering when clicking Key Services links while already on services page
+    document.querySelectorAll('a[href*="services"]').forEach(link => {
       link.addEventListener('click', function (e) {
         const href = this.getAttribute('href') || '';
         const parsed = new URL(href, window.location.href);
